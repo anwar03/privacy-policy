@@ -188,7 +188,7 @@
 <header class="hero">
   <span class="badge">Privacy Policy</span>
   <h1>AliScore: Online Shopping Assistant for AliExpress</h1>
-  <p class="updated">Last updated: 4 November 2026</p>
+  <p class="updated">Last updated: 3 December 2026</p>
 </header>
 
 <main class="wrap">
@@ -223,8 +223,7 @@
           score badge. See <em>Where the extension sends requests</em> below.</li>
       <li>Displays that score, a seller-trust indicator, and a "safe to buy" summary on
           the page.</li>
-      <li>May add our affiliate code to AliExpress product links that carry no affiliate code
-          yet. The extension never opens or reloads a page on its own: a link opens only when you
+      <li>May rewrite eligible AliExpress product/store links with our affiliate code, including replacing existing publisher attribution. The extension never opens or reloads a page on its own: a link opens only when you
           click it. See <em>Affiliate links</em> below.</li>
       <li>Unless you switch it off, sends anonymous purchase statistics to our server. See
           <em>Purchase statistics</em> below.</li>
@@ -247,12 +246,18 @@
     device for up to 72 hours, so viewing the same product again usually sends no request at
     all.</p>
     <p>The extension contacts exactly two destinations: AliExpress, for the lookups above, and
-    <strong>our own server at <code>shoppingassistant.xyz</code></strong>, only for the purchase
-    statistics and the error reports described in the next two sections. It contacts <strong>no third party</strong> &mdash;
+    <strong>our own server at <code>shoppingassistant.xyz</code></strong>, for purchase statistics, error reports, and user-requested product-offer checks described below. It contacts <strong>no third party</strong> &mdash;
     no analytics company, no advertising service, no data broker. (Earlier versions forwarded
     some review lookups through relay servers of ours; those relays were removed and the
     extension no longer contacts them.)</p>
   </section>
+
+  <section class="card">
+<h2>Comparison, saved shortlist and offer checks</h2>
+<p>From version 1.1.4, you can choose up to three products from the current search results and saved shortlist to compare their displayed price, score, rating, review count and available seller score. Each value is a snapshot with its source and capture time, not a live price or a promise that variants are equivalent. Comparing does not send the shortlist to our server.</p>
+<p>Pressing <strong>Save snapshot</strong> stores up to 20 products in this browser: product ID, title, product link (including any existing referral and variant), image address, displayed price, available scores and review figures, their source, and capture time. Saving another snapshot of the same product updates it. These records stay until you remove them, clear the shortlist from the popup or page, or uninstall. They are never uploaded or included in purchase statistics. Saved images are loaded directly from AliExpress image hosts; outside image hosts are refused.</p>
+<p><strong>Check product offers</strong> makes a separate request to <code>shoppingassistant.xyz</code> only when you press it. The request contains only this product&#x27;s ID, not your install ID, shortlist, account, cookies, current URL or price. It works independently of the purchase-statistics switch. Our server looks for that product&#x27;s published catalog coupon, with an import from the last 24 hours, a current start/end period, a positive recorded quantity and complete conditions. This checks catalog metadata, not actual stock or your eligibility. The UI shows the code, minimum spend, region, currency, expiry and catalog import time. It never applies a coupon, changes a price or places an order. No qualifying data or a failed lookup produces no offer. No new per-user offer history is stored on the server, and the request is not in access logs.</p>
+</section>
 
   <section class="card">
     <h2><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Purchase statistics</h2>
@@ -291,7 +296,9 @@
       <li>for the <strong>cart notice</strong> (the &ldquo;secure my link&rdquo; and &ldquo;support
           AliScore&rdquo; buttons): that it was shown, pressed, or hidden with &ldquo;Not
           now&rdquo;, which of the two it was, and &mdash; after you press it and your cart opens
-          again &mdash; whose affiliate code is now on file.</li>
+          again &mdash; whose affiliate code is now on file. From version 1.1.4, we distinguish
+          a button press from one accepted for opening, and record if it was stopped because
+          affiliate links were off or paused, attribution changed, or the handler failed.</li>
     </ul>
     <p><strong>What is never sent:</strong> your name, email, address, phone, AliExpress account
     or login, payment details, prices or order totals, order numbers, cookies, search terms, the
@@ -307,7 +314,10 @@
     <p><strong>How it is used and kept.</strong> Only to count, per day, per product and per
     affiliate code: how many installs used AliExpress, how many reached checkout, how many orders
     followed, and whose affiliate code received them &mdash; and, for orders with no affiliate
-    code, why, and how often the cart notice is pressed. It is not sold, shared, used for
+    code, why, and how often the cart notice is pressed. We also compare product-page, cart and
+    checkout readings for the same install and product within 24 hours to count where attribution
+    changes; readings can come from different tabs and do not prove that a commission was earned
+    or lost. It is not sold, shared, used for
     advertising, or combined with any other data. Product-page, cart and checkout-page product
     records, and the cart-notice records, are deleted after 180 days, and daily-use records after 400 days. Order records, and
     the install's country, are kept until you switch the statistics off, because they are the counts this feature exists to
@@ -361,7 +371,7 @@
 
   <section class="card">
     <h2><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Data we collect</h2>
-    <p>Apart from the anonymous purchase statistics and error reports described above, <strong>we do not collect,
+    <p>Apart from the anonymous purchase statistics, error reports and user-requested offer checks described above, <strong>we do not collect,
     sell, share, or transmit any personal or personally identifiable information.</strong> There
     is no account, no tracking pixel, and no third-party analytics or advertising service. We do
     not access your location (beyond the country our server derives, as described under
@@ -400,7 +410,7 @@
     automatically after 72 hours (6 hours for a product that had no review data), and the
     number of entries is capped, so the cache cannot grow without bound.</p>
     <p>It also uses your browser's per-tab <code>sessionStorage</code> to remember which
-    products it has already counted in that tab, so a reload does not count them again. All
+    products it has already counted in that tab. Product observations deduplicate repeats on the current page while allowing revisits and changed attribution. All
     of this stays on your device.</p>
     <p>For the purchase statistics, local storage also holds the random install ID, the
     statistics waiting to be sent (at most 500, removed once sent, never older than 29 days), and
@@ -428,13 +438,8 @@
     <p><strong>The extension never opens or reloads a page on its own.</strong> It only changes
     where a link points, before you click it, and nothing on AliExpress opens, moves, or reloads
     unless you click it yourself.</p>
-    <p>Concretely, there are three things it does, and each needs a click from you:</p>
-    <p><strong>1. Product links on listing pages.</strong> On AliExpress home, bundle, and
-    wholesale listing pages, the extension sets our affiliate code on product links that carry
-    no affiliate code. If a link already carries another publisher's affiliate code, the
-    extension leaves it as it is. Links to AliExpress's new-user and welcome-gift offers are
-    left as they are too. The link still points at the same product on the same
-    AliExpress site, and it opens only if you click it.</p>
+    <p>The following features may use affiliate links. Link rewriting can happen before a click; navigation requires your interaction:</p>
+    <p><strong>1. Page product and store links (from version 1.1.5).</strong> On supported AliExpress pages, the extension rewrites eligible product and store/shop links with our affiliate code as the page loads or new links appear. It checks those links again on hover, pointer/mouse press, click, middle-click and context-menu interaction. This can replace another publisher's tracking parameters or a deep link whose destination is explicit, so our referral may receive purchase attribution. Social/influencer referrals, opaque short links and new-user or welcome-gift offers are excluded. The destination and SKU/variant parameters are preserved. Rewriting happens locally before navigation; following the link passes through AliExpress's affiliate service. Turning the affiliate switch off restores links still holding our rewrite.</p>
     <p><strong>2. A &ldquo;secure my link&rdquo; button.</strong> When another extension's
     affiliate code is the one currently on file, the extension may show a small notice on the
     product page or the cart page offering to re-open your <strong>cart</strong> through our
@@ -446,12 +451,13 @@
     product page) or your cart (on the cart page) through our link; pressing &ldquo;Not
     now&rdquo; hides the notice on both pages for seven days. Like the other button, it does
     nothing unless you press it.</p>
-    <p><strong>You can switch all three off at any time</strong> from the extension popup
+    <p><strong>4. Comparison and offer product links.</strong> You may choose <strong>View on AliExpress</strong> after reviewing a comparison or offer. Links displayed on an AliExpress page are subject to the page-link rewriting above, including modifier clicks. Product links in the extension popup retain their existing click-based handling. Saving, comparing or checking an offer does not itself open an affiliate page.</p>
+    <p><strong>You can switch all four off at any time</strong> from the extension popup
     (&ldquo;Support us with affiliate links&rdquo;), and switching it off stops them
     immediately.</p>
     <p><strong>A purchase limit.</strong> If the extension counts three or more purchases
     through our affiliate link in one day, or five or more in one week, in the same browser, it
-    stops all three for 30 days in that browser, whatever the switch says. It counts only while
+    stops all four for 30 days in that browser, whatever the switch says. It counts only while
     purchase statistics are on, and the count never leaves your device. It cannot remove an
     affiliate code AliExpress has already recorded; it only stops the extension from adding ours
     again.</p>
