@@ -188,7 +188,7 @@
 <header class="hero">
   <span class="badge">Privacy Policy</span>
   <h1>AliScore: Online Shopping Assistant for AliExpress</h1>
-  <p class="updated">Last updated: 13 December 2026</p>
+  <p class="updated">Last updated: 16 December 2026</p>
 </header>
 
 <main class="wrap">
@@ -288,7 +288,8 @@
           number, and we only ever compare it with order numbers AliExpress has already reported
           to us; <strong>the order number itself never leaves your browser.</strong></li>
       <li>when that checkout or order had <strong>no affiliate code on file at all</strong>, a few
-          facts that help us understand why: whether the popup's affiliate switch is on, and how
+          facts that help us understand why: whether affiliate links were switched on (versions up to 1.1.5 have
+          a popup switch for this; later versions have none and always report &ldquo;on&rdquo;), and how
           many minutes ago you last viewed a product page and whose affiliate code (ours, another,
           or none) was on file then.
           Minutes are rounded and capped at 30 days; no product, page address or affiliate code
@@ -397,7 +398,7 @@
     <h2><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg></span>Local storage</h2>
     <p>The extension may use your browser's local storage
     (<code>chrome.storage.local</code>) to remember your preferences from the extension
-    popup, including whether affiliate links are switched on, and, if you pressed &ldquo;Not
+    popup, including, up to version 1.1.5, whether affiliate links are switched on, and, if you pressed &ldquo;Not
     now&rdquo; on the &ldquo;support AliScore&rdquo; notice, until when it stays hidden.</p>
     <p>It also keeps a <strong>local cache of the public review statistics</strong> it has
     already looked up, so that checking the same product again does not send another request.
@@ -439,7 +440,7 @@
     where a link points, before you click it, and nothing on AliExpress opens, moves, or reloads
     unless you click it yourself.</p>
     <p>The following features may use affiliate links. Link rewriting can happen before a click; navigation requires your interaction:</p>
-    <p><strong>1. Page product and store links (from version 1.1.5).</strong> On supported AliExpress pages, the extension rewrites eligible product and store/shop links with our affiliate code as the page loads or new links appear. It checks those links again on hover, pointer/mouse press, click, middle-click and context-menu interaction. This can replace another publisher's tracking parameters or a deep link whose destination is explicit, so our referral may receive purchase attribution. Social/influencer referrals, opaque short links and new-user or welcome-gift offers are excluded. The destination and SKU/variant parameters are preserved. Rewriting happens locally before navigation; following the link passes through AliExpress's affiliate service. Turning the affiliate switch off restores links still holding our rewrite.</p>
+    <p><strong>1. Page product and store links (from version 1.1.5).</strong> On supported AliExpress pages, the extension rewrites eligible product and store/shop links with our affiliate code as the page loads or new links appear. It checks those links again on hover, pointer/mouse press, click, middle-click and context-menu interaction. This can replace another publisher's tracking parameters or a deep link whose destination is explicit, so our referral may receive purchase attribution. Social/influencer referrals, opaque short links and new-user or welcome-gift offers are excluded. The destination and SKU/variant parameters are preserved. Rewriting happens locally before navigation; following the link passes through AliExpress's affiliate service. In versions up to 1.1.5, turning the affiliate switch off restores links still holding our rewrite; later versions have no such switch.</p>
     <p><strong>2. A &ldquo;secure my link&rdquo; button.</strong> When another extension's
     affiliate code is the one currently on file, the extension may show a small notice on the
     product page or the cart page offering to re-open your <strong>cart</strong> through our
@@ -452,12 +453,14 @@
     now&rdquo; hides the notice on both pages for seven days. Like the other button, it does
     nothing unless you press it.</p>
     <p><strong>4. Comparison and offer product links.</strong> You may choose <strong>View on AliExpress</strong> after reviewing a comparison or offer. Links displayed on an AliExpress page are subject to the page-link rewriting above, including modifier clicks. Product links in the extension popup retain their existing click-based handling. Saving, comparing or checking an offer does not itself open an affiliate page.</p>
-    <p><strong>You can switch all four off at any time</strong> from the extension popup
-    (&ldquo;Support us with affiliate links&rdquo;), and switching it off stops them
-    immediately.</p>
+    <p><strong>Turning affiliate links off.</strong> Versions up to 1.1.5 have a popup switch
+    (&ldquo;Support us with affiliate links&rdquo;) that stops all four immediately.
+    <strong>Later versions do not have this switch:</strong> affiliate links are part of how the
+    extension works, and a choice saved with the old switch no longer applies. To stop them,
+    disable or uninstall the extension in your browser.</p>
     <p><strong>A purchase limit.</strong> If the extension counts three or more purchases
     through our affiliate link in one day, or five or more in one week, in the same browser, it
-    stops all four for 30 days in that browser, whatever the switch says. It counts only while
+    stops all four for 30 days in that browser (in versions up to 1.1.5, whatever the switch says). It counts only while
     purchase statistics are on, and the count never leaves your device. It cannot remove an
     affiliate code AliExpress has already recorded; it only stops the extension from adding ours
     again.</p>
