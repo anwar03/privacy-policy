@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Privacy Policy — eBay to AliExpress Autofill, Research &amp; Dropshipping Tool</title>
+<meta name="description" content="How the extension handles shipping addresses, local order records, product research and affiliate links, and how to remove your data.">
+<style>
+:root{color-scheme:light dark;--page:#f3f8f7;--paper:white;--ink:#12353c;--muted:#435e65;--accent:#066753;--edge:#d9e7e4;--wash:#e6f7f1}
+@media(prefers-color-scheme:dark){:root{--page:#091b20;--paper:#10292f;--ink:#f2faf8;--muted:#b5cecd;--accent:#93f2d3;--edge:#29484b;--wash:#173e3e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:linear-gradient(110deg,#092e38,#065e55);color:white;padding:40px 0 70px}
+.wrap{width:min(100% - 36px,980px);margin:auto}
+.brand{display:flex;align-items:center;gap:14px;font-weight:650;line-height:1.35;max-width:650px}
+svg{flex:none}
+h1,h2{line-height:1.17;letter-spacing:-.03em}
+h1{font-size:clamp(40px,7vw,62px);margin:34px 0 12px}
+.meta{color:#c0f5e6;font-size:15px}
+main.wrap{margin-top:-32px}
+.summary,article{background:var(--paper);border:1px solid var(--edge);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.summary{box-shadow:0 12px 25px #0026240a}
+.summary p{margin:0}
+.summary p+p{margin-top:12px}
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;margin:28px 0;align-items:start}
+nav{position:sticky;top:20px;display:grid;gap:12px;font-size:15px;padding:12px 0}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+section{scroll-margin-top:22px}section+section{margin-top:30px;padding-top:30px;border-top:1px solid var(--edge)}
+h2{font-size:26px;margin:0 0 16px}
+p,li{color:var(--muted)}p{margin:12px 0}
+strong{color:var(--ink)}
+ul,ol{padding-left:23px}li+li{margin-top:12px}
+li::marker{color:var(--accent);font-weight:bold}
+.note{background:var(--wash);border-radius:12px;padding:16px 20px}
+footer{font-size:14px;padding:0 0 40px;color:var(--muted)}
+@media(max-width:740px){.layout{display:block;margin-top:14px}nav{position:static;display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}nav strong{width:100%}body{font-size:16px}.brand{font-size:15px}h2{font-size:23px}}
+@media print{header{background:white;color:black;padding:0}.meta{color:black}.layout{display:block}main.wrap{margin-top:20px}nav,footer a{display:none}h2{break-after:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="brand"><svg aria-hidden="true" width="50" height="50" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#092e38"/><path d="M11 21 32 10 53 21 32 32Z" fill="#91f4d2"/><path d="M11 26 29 36 29 55 11 45Z" fill="#35cfac"/><path d="M35 36 53 26 53 45 35 55Z" fill="#fff"/></svg>
+<span>eBay to AliExpress Autofill, Research &amp; Dropshipping Tool</span></div>
+<h1>Privacy Policy</h1>
+<div class="meta">Chrome extension · Version 1.0.0 · Updated <time datetime="2026-12-16">16 December 2026</time></div>
+</div></header>
+<main class="wrap">
+<div class="summary">
+<p><strong>Review addresses in your browser.</strong> The extension needs no separate account. It processes the address preview locally. When you confirm, it sends the details to AliExpress or enters them in the AliExpress form. The extension does not send buyer addresses to a developer-operated server.</p>
+<p><strong>Affiliate links are automatic.</strong> The extension adds partner identifiers to eligible AliExpress links as you browse. We may earn a commission on purchases. <a href="#affiliate">How attribution works</a></p>
+</div>
+<div class="layout">
+<nav aria-label="Policy sections"><strong>On this page</strong>
+<a href="#addresses">Buyer addresses</a>
+<a href="#records">Saved records</a>
+<a href="#research">Product research</a>
+<a href="#affiliate">Affiliate links</a>
+<a href="#permissions">Browser permissions</a>
+<a href="#delete">Your controls</a>
+<a href="#contact">Contact</a>
+</nav>
+<article>
+<section id="addresses">
+<h2>Buyer addresses</h2>
+<ol>
+<li><strong>Copy from eBay.</strong> When you click “Copy address” on a supported order, the extension reads the shipping block. It may include a buyer’s name, phone number, street, apartment, city, state or province, postal code, country and order references. The extension keeps one pending transfer in browser session storage. Copying another address replaces it.</li>
+<li><strong>Preview on AliExpress.</strong> Opening the transfer removes it from the pending slot. An unused transfer expires after 10 minutes. If there is no pending transfer, using “Paste address” or the autofill shortcut attempts to read clipboard text. You can also type or paste manually. Check the preview for unrelated clipboard content before proceeding.</li>
+<li><strong>Confirm or cancel.</strong> The preview lets you compare the original with the proposed fields, including any fallback phone number. Closing the preview discards the draft. In API mode, confirmation requests address lookup and saving through AliExpress using your signed-in session. In Fast mode, confirmation fills a blank form. AliExpress can process those fields as soon as they are entered. You control the final order and payment.</li>
+</ol>
+<p class="note"><strong>The 10-minute limit applies to the pending transfer.</strong> It does not erase your clipboard, addresses saved on AliExpress, a configured fallback phone number or orders you import into the ledger.</p>
+</section>
+<section id="records">
+<h2>Records saved in your browser</h2>
+<p>The extension uses browser storage to keep your settings and work available between visits. These records can remain until you change or remove them, clear the relevant storage or uninstall the extension.</p>
+<ul>
+<li><strong>Orders and invoices.</strong> When you collect orders, the extension can open AliExpress order details and store order IDs, items, supplier names, amounts, dates, delivery addresses, recipient contact information, payment method labels, status and tracking details. Invoice settings may include your business name, address, tax ID, email and logo.</li>
+<li><strong>Research.</strong> Saved products, observed prices, tracked store domains, catalog snapshots and generated listing text help you revisit products and compare changes. The listing writer uses local templates.</li>
+<li><strong>Preferences.</strong> These include your fill method, fallback phone number, calculator inputs, pricing rules, currency, theme and notification preferences.</li>
+</ul>
+<p>Anyone who can access your browser profile may be able to see these records. Use a separate profile on a shared computer and handle only buyer data you are authorized to use.</p>
+</section>
+<section id="research">
+<h2>Product research and external services</h2>
+<p>The extension can read product details, prices, images, seller information, reviews and visible ad content on supported pages. It checks page content to recognize supported stores and show relevant tools.</p>
+<ul>
+<li>Product scoring, comparisons and review analysis can request product and review data directly from AliExpress. Order tools can use your active marketplace session.</li>
+<li>Store research requests public pages and product catalogs from the stores you select. Tracked stores are checked periodically in the background, even when their tabs are closed.</li>
+<li>Image search sends the selected image or its URL to the service you choose, such as AliExpress, Google Lens, Bing or Yandex. The extension may temporarily store the image for transfer or copy it to the clipboard. It removes transferred image data after pickup and checks for stale transfers on browser startup.</li>
+<li>Opening research links can send search terms or product identifiers to marketplaces, Google Trends, Facebook or TikTok. Media downloads contact the sites hosting those files.</li>
+</ul>
+<p>These services may receive your IP address, browser information and applicable session cookies. Their own privacy policies govern the requests. The extension has no developer-operated analytics service.</p>
+</section>
+<section id="affiliate">
+<h2>Automatic affiliate links</h2>
+<p>On AliExpress pages, the extension automatically rewrites eligible product and store links to use the AliExpress affiliate service. This can happen even if you opened AliExpress yourself. Following a rewritten link sends the destination URL, affiliate key and channel identifier to AliExpress. AliExpress may use cookies or other identifiers to attribute purchases and pay us a commission.</p>
+<p>The extension does not add the copied buyer address or phone number to affiliate links. Version 1.0.0 has no separate affiliate switch. To stop future link changes, disable or remove the extension and reload open pages.</p>
+</section>
+<section id="permissions">
+<h2>Browser permissions</h2>
+<ul>
+<li><strong>All websites.</strong> The extension requests broad site access to recognize stores on different domains, display tools on marketplace and social pages, look up products and support image search across sites.</li>
+<li><strong>Tabs and context menus.</strong> These open searches, manage the dashboard and order-detail tabs, and provide right-click image actions.</li>
+<li><strong>Clipboard read and write.</strong> These support address entry, copying text and handing images to search tools.</li>
+<li><strong>Storage, alarms and notifications.</strong> These keep local records, expire address transfers, check tracked stores and alert you to new products.</li>
+</ul>
+</section>
+<section id="delete">
+<h2>Your controls and deletion</h2>
+<p>Remove saved products and ledger entries in the dashboard, stop tracking individual stores or clear your fallback number in Order autofill. You can restrict site access, disable notifications or remove the extension through Chrome’s extension settings. Restricting access can prevent related tools from working.</p>
+<p>Uninstalling removes extension storage. Clear clipboard history, downloaded files and exported invoices separately. To remove an address saved on AliExpress, use your AliExpress address book. Manage cookies and website storage in your browser. Removing the extension does not delete records held by marketplaces or other services.</p>
+</section>
+<section id="contact">
+<h2>Contact and updates</h2>
+<p>For privacy questions, email <a href="mailto:anwarazim03@gmail.com">anwarazim03@gmail.com</a>. Include the extension version and a description of the issue. Please leave out buyer details, payment information and unredacted screenshots.</p>
+<p>We will post changes on this page and update the date above.</p>
+</section>
+</article></div>
+</main>
+<footer class="wrap">This extension is independent of eBay and AliExpress. Neither marketplace endorses it. · <a href="#top">Back to top</a></footer>
+</body></html>
