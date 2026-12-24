@@ -207,7 +207,7 @@
 <header class="hero">
   <span class="badge">Privacy Policy</span>
   <h1>AliDropship Toolkit</h1>
-  <p class="updated">Last updated: 16 December 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 </header>
 
 <main class="wrap">
@@ -300,11 +300,18 @@
       <li><strong>Anonymous usage counts.</strong> After you agree in the extension, it sends
       counts to our own server at <code>shoppingassistant.xyz</code>: that this install is still
       active (once a day), that an AliExpress product or checkout page was opened and whether it
-      carried our affiliate tag, and that an order was placed. An order is identified only by a
+      carried our affiliate tag, and that an order was placed. In versions after 1.0.5, when you
+      open a product or store through our affiliate link, it also sends the product ID if there is
+      one, the kind of page the link was on and which of our affiliate codes it carried; those
+      records are deleted after 30 days and only monthly totals remain. In the same versions, when you
+      press AliExpress's add to cart, buy now, checkout or place order button, it sends which of
+      these buttons it was and, on a product page, the product ID; those records are deleted after
+      180 days. An order is identified only by a
       one-way hash of its number mixed with your random install id — we cannot turn it back into
       an AliExpress order number. There is <strong>no account</strong>: the only identifier is a
       random id that belongs to this installation. <strong>No order numbers, addresses, names,
-      product titles, prices, page addresses or browsing history are sent.</strong> You can
+      product titles, prices or page addresses are sent, and nothing about pages outside
+      AliExpress.</strong> You can
       switch this off in Settings → Privacy, which also asks the server to delete what was
       already sent for this installation.</li>
       <li><strong>Nothing else.</strong> No advertising, no advertising or analytics networks,

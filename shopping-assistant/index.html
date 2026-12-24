@@ -188,7 +188,7 @@
 <header class="hero">
   <span class="badge">Privacy Policy</span>
   <h1>AliScore: Online Shopping Assistant for AliExpress</h1>
-  <p class="updated">Last updated: 16 December 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 </header>
 
 <main class="wrap">
@@ -275,6 +275,14 @@
           <strong>cart</strong>: the <strong>AliExpress product ID</strong> of each such product,
           the page type (product, cart or checkout), and whose affiliate code AliExpress currently
           has on file &mdash; ours, another affiliate's public code, or "none";</li>
+      <li>when you <strong>open a product or store through our affiliate link</strong> (versions after 1.1.7): the
+        product ID if the link has one, the kind of page the link was on (home, search, product, cart,
+        bundle deals, store or other), and which of our own affiliate codes the link carried. The
+        address of the link or of the page is not sent, and links that are not ours are not reported;</li>
+      <li>when you <strong>press AliExpress's add to cart, buy now, checkout or place order button</strong> (versions
+        after 1.1.7): which of these buttons it was and, on a product page, the product ID. This shows
+        at which step people stop. The page address, the price and the button's text are not sent, and
+        no other button is reported;</li>
       <li>when you reach <strong>checkout</strong>: the product IDs at checkout and which
           affiliate code is on file;</li>
       <li>when the extension detects that you <strong>placed an order</strong>: the product IDs,
@@ -320,7 +328,8 @@
     changes; readings can come from different tabs and do not prove that a commission was earned
     or lost. It is not sold, shared, used for
     advertising, or combined with any other data. Product-page, cart and checkout-page product
-    records, and the cart-notice records, are deleted after 180 days, and daily-use records after 400 days. Order records, and
+    records, button presses, and the cart-notice records, are deleted after 180 days, and daily-use records after 400 days. Records of
+    links you opened are deleted after 30 days; only monthly totals, which name no install, remain. Order records, and
     the install's country, are kept until you switch the statistics off, because they are the counts this feature exists to
     produce.</p>
     <p><strong>Turning it off.</strong> Switch off <strong>&ldquo;Share anonymous purchase
@@ -483,6 +492,13 @@
     final octet of an IPv4 address, or everything after the first three groups of an IPv6
     address), so the log cannot identify you. These logs are kept for up to one year and produce
     aggregated counts only — page views, referrers, browsers.</p>
+    <p><strong>Our own counters.</strong> The website also tells our own server when a page is opened and when a
+    "buy", "show coupon code" or "add to browser" button is pressed: which of these it was, the page
+    of this site, which deal, coupon or store it was for, and the name of the website that sent you
+    here (never its full address or your search words). Our server adds the time and the country, worked out from your
+    IP address as described above; the IP address itself is not stored. No cookie and no visitor ID
+    is involved, so these records cannot be tied to you or to each other. They are deleted after 30
+    days and only monthly totals remain. They are never joined with anything the extension sends.</p>
     <p><strong>Google Tag Manager, Google Analytics and Google Ads.</strong> The website loads
     Google Tag Manager (containers <code>GTM-NBHCG8MP</code> and <code>GTM-WBK3ZTJD</code>), which
     load the tags we configure in them, currently Google Analytics and Google Ads. These run in
