@@ -46,18 +46,20 @@ footer{font-size:14px;padding:0 0 40px;color:var(--muted)}
 <div class="brand"><svg aria-hidden="true" width="50" height="50" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#092e38"/><path d="M11 21 32 10 53 21 32 32Z" fill="#91f4d2"/><path d="M11 26 29 36 29 55 11 45Z" fill="#35cfac"/><path d="M35 36 53 26 53 45 35 55Z" fill="#fff"/></svg>
 <span>eBay to AliExpress Autofill, Research &amp; Dropshipping Tool</span></div>
 <h1>Privacy Policy</h1>
-<div class="meta">Chrome extension · Version 1.0.0 · Updated <time datetime="2026-12-16">16 December 2026</time></div>
+<div class="meta">Chrome extension · Versions 1.0.0 and 1.0.1 · Updated <time datetime="2026-12-25">25 December 2026</time></div>
 </div></header>
 <main class="wrap">
 <div class="summary">
 <p><strong>Review addresses in your browser.</strong> The extension needs no separate account. It processes the address preview locally. When you confirm, it sends the details to AliExpress or enters them in the AliExpress form. The extension does not send buyer addresses to a developer-operated server.</p>
 <p><strong>Affiliate links are automatic.</strong> The extension adds partner identifiers to eligible AliExpress links as you browse. We may earn a commission on purchases. <a href="#affiliate">How attribution works</a></p>
+<p><strong>Usage counts are your choice.</strong> From version 1.0.1, the extension can send us counts of how it is used on AliExpress, only if you agree. They never include buyer details. <a href="#counts">What is counted</a></p>
 </div>
 <div class="layout">
 <nav aria-label="Policy sections"><strong>On this page</strong>
 <a href="#addresses">Buyer addresses</a>
 <a href="#records">Saved records</a>
 <a href="#research">Product research</a>
+<a href="#counts">Usage counts</a>
 <a href="#affiliate">Affiliate links</a>
 <a href="#permissions">Browser permissions</a>
 <a href="#delete">Your controls</a>
@@ -91,7 +93,21 @@ footer{font-size:14px;padding:0 0 40px;color:var(--muted)}
 <li>Store research requests public pages and product catalogs from the stores you select. Tracked stores are checked periodically in the background, even when their tabs are closed.</li>
 <li>Opening research links can send search terms or product identifiers to marketplaces, Google Trends, Facebook or TikTok. Media downloads contact the sites hosting those files.</li>
 </ul>
-<p>These services may receive your IP address, browser information and applicable session cookies. Their own privacy policies govern the requests. The extension has no developer-operated analytics service.</p>
+<p>These services may receive your IP address, browser information and applicable session cookies. Their own privacy policies govern the requests. The extension includes no third-party analytics.</p>
+</section>
+<section id="counts">
+<h2>Usage counts, only if you agree</h2>
+<p>From version 1.0.1, the extension asks whether it may send usage counts. Nothing is counted or sent before you agree. Version 1.0.0 sends none. If you agree, these go to our server, <code>shoppingassistant.xyz</code>, in batches about every 30 minutes:</p>
+<ul><li><strong>Daily check:</strong> once a day, that the extension is in use.</li>
+<li><strong>AliExpress product pages:</strong> the number of a product whose page you open, and the affiliate code found in that page’s address, if any.</li>
+<li><strong>Links of ours:</strong> a product link of ours that you open: the product number, the kind of page it was on and our affiliate code.</li>
+<li><strong>Button presses:</strong> a press of Add to cart, Buy now, Checkout or Place order on AliExpress: which button, the kind of page and the product number where there is one.</li>
+<li><strong>Checkout and payment:</strong> that a checkout or payment-result page opened. A payment is identified by a one-way hash of the order number, or of a random number when the page shows none. The order number itself is not sent.</li></ul>
+<p>With each batch go a random installation ID, the extension version and the browser name.</p>
+<p class="note"><strong>Never sent:</strong> names, addresses, phone numbers or emails (yours or your buyers’), payment details, prices, order numbers, anything you type or paste, page text or page addresses. Nothing is counted on eBay, Facebook, TikTok, Shopify stores or any other site.</p>
+<p>On the checkout page, counting only notices that the page opened and that the button was pressed; it changes nothing there.</p>
+<p>Like any web request, a batch reaches our server from your IP address. Our server works out which country it came from and stores only that country with the installation ID; the IP address itself is not stored.</p>
+<p>Page views, checkout visits and button presses are deleted after 180 days and link opens after 30 days. Purchase records are kept until you switch the counts off. We use the counts to see which features work and how many purchases our links lead to. They are not sold and not used for advertising.</p>
 </section>
 <section id="affiliate">
 <h2>Automatic affiliate links</h2>
@@ -102,14 +118,16 @@ footer{font-size:14px;padding:0 0 40px;color:var(--muted)}
 <h2>Browser permissions</h2>
 <ul>
 <li><strong>Supported sites.</strong> Tools run on supported eBay, AliExpress, Facebook and TikTok pages. The extension can fetch product media from AliExpress and its media providers. Store spy and tracking request optional access to the individual HTTPS store domain you select. Access persists until revoked in Chrome.</li>
+<li><strong>Our server.</strong> From version 1.0.1, access to <code>shoppingassistant.xyz</code> is used only for usage counts, if you agreed.</li>
 <li><strong>Tabs.</strong> The extension finds and reuses its dashboard tab and opens order details for imports.</li>
 <li><strong>Clipboard read and write.</strong> These permissions support pasting addresses and copying text.</li>
-<li><strong>Storage, alarms and notifications.</strong> These keep local records, expire address transfers, check tracked stores and alert you to new products.</li>
+<li><strong>Storage, alarms and notifications.</strong> These keep local records, expire address transfers, check tracked stores, alert you to new products and send usage counts if you agreed.</li>
 </ul>
 </section>
 <section id="delete">
 <h2>Your controls and deletion</h2>
 <p>Remove saved products and ledger entries in the dashboard, stop tracking individual stores or clear your fallback number in Order autofill. You can restrict site access, disable notifications or remove the extension through Chrome’s extension settings. Restricting access can prevent related tools from working.</p>
+<p>You can change your answer about usage counts in the dashboard’s Settings. Switching them off stops them and asks our server to delete what this installation sent. Do this <strong>before</strong> you uninstall: uninstalling alone does not ask our server to delete earlier counts, and it removes the installation ID needed to find them.</p>
 <p>Uninstalling removes extension storage. Clear clipboard history, downloaded files and exported invoices separately. To remove an address saved on AliExpress, use your AliExpress address book. Manage cookies and website storage in your browser. Removing the extension does not delete records held by marketplaces or other services.</p>
 </section>
 <section id="contact">
